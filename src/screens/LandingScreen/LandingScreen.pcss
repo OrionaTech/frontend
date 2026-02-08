@@ -1,0 +1,401 @@
+.pg-landing-screen {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 212, 255, 0.22), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(37, 137, 255, 0.18), transparent 32%),
+    var(--main-background-color);
+  color: var(--primary-text-color);
+  margin-top: calc(var(--gap) * -2);
+  min-height: 100vh;
+  overflow: hidden;
+  padding-bottom: 48px;
+  width: 100%;
+
+  .glass-card {
+    backdrop-filter: blur(14px);
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 42px rgba(0, 0, 0, 0.35);
+  }
+
+  .landing-button {
+    align-items: center;
+    background: linear-gradient(135deg, #00d4ff 0%, #2589ff 100%);
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 700;
+    height: 46px;
+    justify-content: center;
+    letter-spacing: 0.04em;
+    min-width: 170px;
+    padding: 0 22px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+
+    &:hover {
+      box-shadow: 0 12px 24px rgba(0, 212, 255, 0.3);
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    &--ghost {
+      background: transparent;
+      border: 1px solid var(--divider-color-level-4);
+      color: var(--primary-text-color);
+    }
+
+    &--secondary {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--primary-text-color);
+    }
+  }
+
+  &__header {
+    backdrop-filter: blur(14px);
+    background: rgba(10, 11, 20, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    left: 0;
+    position: sticky;
+    right: 0;
+    top: 0;
+    z-index: 120;
+
+    &__wrap {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      margin: 0 auto;
+      max-width: 1280px;
+      padding: 12px 24px;
+    }
+  }
+
+  &__brand {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+
+    .pg-logo__img {
+      height: 30px;
+      width: auto;
+    }
+  }
+
+  &__header__actions {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+  }
+
+  &__hero {
+    margin: 0 auto;
+    max-width: 1280px;
+    min-height: 78vh;
+    padding: 64px 24px 28px;
+    position: relative;
+
+    &-gradient {
+      animation: heroPulse 12s ease-in-out infinite alternate;
+      background: linear-gradient(120deg, rgba(0, 212, 255, 0.3), rgba(31, 89, 255, 0.22), rgba(6, 194, 170, 0.25));
+      border-radius: 26px;
+      filter: blur(24px);
+      inset: 50px 12% auto;
+      opacity: 0.9;
+      pointer-events: none;
+      position: absolute;
+      z-index: 0;
+    }
+
+    &-content {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 0 auto;
+      max-width: 780px;
+      position: relative;
+      text-align: center;
+      z-index: 1;
+
+      h1 {
+        color: #e8f7ff;
+        font-size: clamp(38px, 6vw, 72px);
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        line-height: 1.06;
+        margin: 0;
+      }
+    }
+
+    &-eyebrow {
+      background: rgba(0, 212, 255, 0.18);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      border-radius: 999px;
+      color: #90eeff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin: 0;
+      padding: 7px 14px;
+    }
+
+    &-subtitle {
+      color: #a8c8db;
+      font-size: 17px;
+      line-height: 1.65;
+      margin: 0;
+      max-width: 620px;
+    }
+
+    &-cta {
+      align-items: center;
+      display: flex;
+      gap: 14px;
+      margin-top: 8px;
+    }
+  }
+
+  &__ticker-tape {
+    margin-top: 44px;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    overflow: hidden;
+    width: 100%;
+
+    &-track {
+      animation: tickerSlide 26s linear infinite;
+      display: flex;
+      gap: 12px;
+      width: max-content;
+    }
+  }
+
+  &__ticker-pill {
+    align-items: center;
+    backdrop-filter: blur(12px);
+    background: rgba(10, 17, 31, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 10px;
+    padding: 8px 14px;
+
+    &-symbol {
+      color: #ecf8ff;
+      font-weight: 700;
+    }
+
+    &-price {
+      color: #b6d8ef;
+      font-weight: 600;
+    }
+
+    &-change {
+      font-size: 12px;
+      font-weight: 700;
+
+      &--positive {
+        color: #08c982;
+      }
+
+      &--negative {
+        color: #ff4d6d;
+      }
+    }
+  }
+
+  &__market-info {
+    margin: 0 auto;
+    max-width: 1280px;
+    padding: 16px 24px;
+    width: 100%;
+
+    &__header {
+      margin-bottom: 16px;
+
+      h2 {
+        color: #ebf8ff;
+        font-size: 30px;
+        margin: 0 0 6px;
+      }
+
+      p {
+        color: #99b6cd;
+        margin: 0;
+      }
+    }
+
+    &__table {
+      border-radius: 16px;
+      min-height: 260px;
+      overflow: hidden;
+      padding: 8px;
+
+      .pg-ticker-table {
+        max-height: 470px;
+      }
+    }
+  }
+
+  &__features {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 28px auto 0;
+    max-width: 1280px;
+    padding: 0 24px;
+    width: 100%;
+  }
+
+  &__feature-card {
+    border-radius: 16px;
+    padding: 28px 22px;
+
+    img {
+      height: 30px;
+      margin-bottom: 14px;
+      width: 30px;
+    }
+
+    h3 {
+      color: #eff9ff;
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+
+    p {
+      color: #9cbad1;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+
+  &__start-trading {
+    border-radius: 18px;
+    margin: 32px auto 0;
+    max-width: 1280px;
+    padding: 34px 28px;
+    text-align: center;
+
+    h2 {
+      color: #ebf8ff;
+      font-size: 40px;
+      margin: 0;
+    }
+
+    p {
+      color: #97b6cd;
+      margin: 9px 0 20px;
+    }
+  }
+
+  &__footer {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 36px auto 0;
+    max-width: 1280px;
+    opacity: 0.95;
+    padding: 0 24px;
+
+    &-social {
+      align-items: center;
+      display: flex;
+      gap: 14px;
+
+      img {
+        cursor: pointer;
+        filter: saturate(1.1);
+        height: 18px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+
+        &:hover {
+          opacity: 0.82;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}
+
+@keyframes tickerSlide {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes heroPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .pg-landing-screen {
+    &__features {
+      grid-template-columns: 1fr;
+    }
+
+    &__hero {
+      min-height: 66vh;
+      padding-top: 52px;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .pg-landing-screen {
+    margin-top: 0;
+
+    &__header {
+      &__wrap {
+        padding: 12px;
+      }
+    }
+
+    &__hero {
+      padding: 36px 12px 20px;
+
+      &-cta {
+        align-items: stretch;
+        flex-direction: column;
+        width: 100%;
+
+        .landing-button {
+          width: 100%;
+        }
+      }
+    }
+
+    &__market-info,
+    &__features,
+    &__start-trading,
+    &__footer {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    &__start-trading h2 {
+      font-size: 30px;
+    }
+  }
+}

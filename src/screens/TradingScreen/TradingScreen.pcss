@@ -1,0 +1,97 @@
+.pg-trading-screen {
+  background: var(--main-background-color);
+  min-height: 100%;
+  padding: 2px 4px 10px;
+
+  &__tab-panel {
+    .cr-tab {
+      color: var(--tab-panel-text-color) !important;
+      padding: 9px 12px 9px !important;
+
+      &__active {
+        color: var(--tab-panel-text-color-active) !important;
+      }
+
+      &__pointer {
+        bottom: 0 !important;
+      }
+
+      &-panel__navigation-container {
+        &-navigation {
+          padding-bottom: unset;
+        }
+
+        background: var(--tab-panel-background-color);
+        border-bottom: unset;
+        box-shadow: inset 0 -1px 0 var(--divider-color-level-1);
+        cursor: move;
+        margin-bottom: unset;
+        position: sticky;
+        top: 0;
+        z-index: 9999;
+      }
+    }
+  }
+}
+
+.pg-trading-wrap {
+  background: transparent;
+
+  .react-grid-layout {
+    animation: tradingPanelsIn 0.45s ease;
+  }
+}
+
+/* force premium dark surfaces for trading layout, even if stale light vars exist */
+.pg-trading-screen,
+.pg-trading-wrap,
+.cr-grid,
+.cr-grid__grid-wrapper {
+  background: #0a0b14 !important;
+}
+
+.pg-trading-screen {
+  .react-grid-item {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .react-grid-item .cr-grid-item__body,
+  .react-grid-item .cr-table,
+  .react-grid-item .cr-tab-content,
+  .react-grid-item .pg-combined-order-book,
+  .react-grid-item .pg-market-depth,
+  .react-grid-item .pg-order,
+  .react-grid-item .pg-recent-trades,
+  .react-grid-item .pg-markets {
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(16px);
+    color: #d6e3f1 !important;
+  }
+
+  .react-grid-item .cr-table-header__content,
+  .react-grid-item .cr-tab-panel__navigation-container,
+  .react-grid-item .pg-trading-header-container {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #eaf5ff !important;
+  }
+
+  .react-grid-item .cr-table thead th,
+  .react-grid-item .cr-table tbody td {
+    background: transparent !important;
+    color: #d6e3f1 !important;
+  }
+}
+
+@keyframes tradingPanelsIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
